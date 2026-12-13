@@ -1,2 +1,4 @@
 # 13 December 2026 — Project 9
 Drafted English LaTeX protocol, evidence audit, four editorial alternatives, scoring fixtures and a worked parental-guide example. Existing prototype audited; standalone CTC scoring passed controlled no-audio tests, but model integration and empirical evaluation are pending. Existing tests and setup are in results/TECHNICAL_VALIDATION.md. No audio or data use; no active run. HOLD empirical submission until an authorized dataset, paired scores, declarations and author approval are available.
+
+[Qualification du corpus et travaux sans audio](reports/2026-12-13_CORPUS_GATE_AND_PARALLEL_WORK.md) : HOLD pédiatrique. L’analyse suivante avance sur le contrôle d’appariement des erreurs et les vérifications de provenance, sans télécharger de voix ni attendre l’accès aux données.
