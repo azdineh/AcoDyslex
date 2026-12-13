@@ -1,0 +1,43 @@
+{
+  "counts": {
+    "acoustic_correct_clear": 3,
+    "acoustic_correct_defer": 1,
+    "acoustic_correct_flag": 1,
+    "acoustic_decided": 8,
+    "acoustic_error_clear": 1,
+    "acoustic_error_defer": 2,
+    "acoustic_error_flag": 3,
+    "acoustic_unresolved_defer": 1,
+    "attempted": 12,
+    "correct": 5,
+    "error": 6,
+    "fn_acoustic_unflagged": 3,
+    "fn_lexical_clear": 4,
+    "fn_lexical_unflagged": 5,
+    "hidden": 4,
+    "introduced_fp": 1,
+    "lexical_correct_clear": 4,
+    "lexical_correct_flag": 1,
+    "lexical_decided": 11,
+    "lexical_error_clear": 4,
+    "lexical_error_defer": 1,
+    "lexical_error_flag": 1,
+    "lexical_unresolved_clear": 1,
+    "matched_correct": 4,
+    "recovered": 2,
+    "reference_unresolved": 1
+  },
+  "rates": {
+    "acoustic_coverage": 0.6666666666666666,
+    "acoustic_fpr": 0.2,
+    "acoustic_missed_or_deferred": 0.5,
+    "her": 0.6666666666666666,
+    "herr_detection": 0.5,
+    "hidden_flag_precision": 0.6666666666666666,
+    "introduced_fp_on_matched_correct": 0.25,
+    "lexical_coverage": 0.9166666666666666,
+    "lexical_fpr": 0.2,
+    "lexical_missed_or_deferred": 0.8333333333333334,
+    "reference_coverage": 0.9166666666666666
+  }
+}

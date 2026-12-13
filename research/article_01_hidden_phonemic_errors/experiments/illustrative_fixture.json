@@ -1,0 +1,86 @@
+[
+  {
+    "unit_id": "toy-1",
+    "reference": "error",
+    "lexical": "clear",
+    "acoustic": "flag",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-2",
+    "reference": "error",
+    "lexical": "clear",
+    "acoustic": "flag",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-3",
+    "reference": "error",
+    "lexical": "clear",
+    "acoustic": "clear",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-4",
+    "reference": "error",
+    "lexical": "clear",
+    "acoustic": "defer",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-5",
+    "reference": "error",
+    "lexical": "flag",
+    "acoustic": "flag",
+    "lexical_match": false
+  },
+  {
+    "unit_id": "toy-6",
+    "reference": "error",
+    "lexical": "defer",
+    "acoustic": "defer",
+    "lexical_match": null
+  },
+  {
+    "unit_id": "toy-7",
+    "reference": "correct",
+    "lexical": "clear",
+    "acoustic": "clear",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-8",
+    "reference": "correct",
+    "lexical": "clear",
+    "acoustic": "clear",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-9",
+    "reference": "correct",
+    "lexical": "clear",
+    "acoustic": "flag",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-10",
+    "reference": "correct",
+    "lexical": "clear",
+    "acoustic": "defer",
+    "lexical_match": true
+  },
+  {
+    "unit_id": "toy-11",
+    "reference": "correct",
+    "lexical": "flag",
+    "acoustic": "clear",
+    "lexical_match": false
+  },
+  {
+    "unit_id": "toy-12",
+    "reference": "unresolved",
+    "lexical": "clear",
+    "acoustic": "defer",
+    "lexical_match": true
+  }
+]

@@ -1,0 +1,2 @@
+# Reusable procedure
+Freeze definitions and alignments; test null denominators, lexical failure and deferral; review data rights and group split; compare recovery against induced false alarms; gate journal preparation, scope and anonymous files. Use the protocol as source, not live application data.

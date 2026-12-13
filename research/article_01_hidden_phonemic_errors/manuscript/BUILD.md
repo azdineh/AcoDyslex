@@ -1,0 +1,2 @@
+# Build
+Download the [official Springer Nature LaTeX package (v3.1)](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12) (SHA-256 `812e76dcaa9c28dc1bff1fb6065d51729b67d4ea140552a05088317414a3ecae`). Copy `sn-jnl.cls` and `bst/sn-apacite.bst` next to `main.tex`. Run `latexmk -pdf main.tex`. Run scoring from article root with `python -m unittest discover -s tests -v` and `python -m src.evaluation.metrics experiments/illustrative_fixture.json`. IJST files must be rechecked for anonymization and format before actual submission.

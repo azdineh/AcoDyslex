@@ -1,0 +1,2 @@
+# Minimal adjudication schema
+Record study-local item key and group in a restricted environment, target word and passage version, canonical alternatives, verified produced phones and span, typed edit, first-pass/self-correction, noise and review disposition. Separate accepted variants and low audibility from errors. Two independent annotators and a separate adjudicator, blinded to systems. Store only aggregate results publicly. No diagnosis field in the evaluator.

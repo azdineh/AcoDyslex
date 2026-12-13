@@ -1,0 +1,2 @@
+# Roadmap
+Audit prototype and literature → lock annotation/metrics and rights → implement frozen acoustic model comparisons → evaluate on held-out speakers and summarize performance and costs → reviewer audit → author approval → submission. Evaluate parental guide effectiveness separately.

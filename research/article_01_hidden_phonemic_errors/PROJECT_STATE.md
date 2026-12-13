@@ -1,0 +1,2 @@
+# 13 December 2026 — Project 9
+Drafted English LaTeX protocol, evidence audit, four editorial alternatives, scoring fixtures and a worked parental-guide example. Existing prototype audited; the standalone acoustic scoring method remains a proposal pending acoustic implementation/benchmark, not achieved performance. Existing tests and setup are in results/TECHNICAL_VALIDATION.md. No audio or data use; no active run. HOLD empirical submission until an authorized dataset, paired scores, declarations and author approval are available.

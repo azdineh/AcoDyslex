@@ -1,0 +1,5 @@
+# Technical evidence only
+- Public prototype snapshot: `26fea1b97b031d8f05b5d674b189497c7732fff8`. The source uses browser PCM/WAV and FastAPI, optional local Whisper, and a separate analysis service. Prototype documentation describes human verification gating rule-based guidance. No server-side production model revision was authenticated.
+- Reproduced **97 existing Python tests** on the snapshot, after installing the declared dependencies and SOCKS support for the local test environment. Test suite uses controlled scenarios; this is not observed model performance.
+- **8 evaluation tests** passed: hidden-FN accounting, introduced alerts, deferred positives, unresolved annotation, null denominators, inconsistent inputs, duplicate opportunities and missing lexical text.
+- [Fixture and outputs](ILLUSTRATIVE_METRICS.json) only. No waveform, voice, inference or child result. Public demo returned HTTP 200; the visual browser session was unavailable, so no screenshot is claimed. Figures tied to true inference are deferred.

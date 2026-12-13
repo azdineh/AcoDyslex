@@ -1,0 +1,4 @@
+# Language Resources and Evaluation — Reframing draft
+**Title:** Annotating Masked Phonemic Deviations in Arabic Oral Reading: A Resource and Evaluation Design
+**Abstract:** We specify an Arabic read-speech evaluation design that links each prompted word with an independently adjudicated pronunciation, lexical ASR output and acoustic evidence. The specification distinguishes accepted realizations, reading deviations and unresolved instances, and makes coverage and hidden-error denominators explicit. The accompanying scoring fixture is a constructed example, not a speech resource or benchmark. This outlet becomes appropriate only once a documented, reusable annotation resource or controlled benchmark is qualified.
+**Changes before consideration:** data statement, license, consent and access tier; dataset card with group sizes and held-out splits; annotator agreement and adjudication; evaluator and reproducible scoring; no public minor audio without authorization.

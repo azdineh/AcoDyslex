@@ -1,0 +1,2 @@
+# The current fixture and metrics implementation need Python 3.10+ standard library only.
+# Pin model dependencies and runtime only after the controlled inference environment is verified.

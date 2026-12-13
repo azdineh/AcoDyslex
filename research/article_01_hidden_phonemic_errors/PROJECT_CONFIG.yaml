@@ -1,0 +1,7 @@
+project_id: 9
+repository: azdineh/AcoDyslex
+branch: research/article-01-hidden-phonemic-errors
+visibility: public
+scope: acoustic analysis of Arabic oral reading after diagnosis
+target_journal: International Journal of Speech Technology
+approval_required_per_submission: true

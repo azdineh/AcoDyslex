@@ -1,0 +1,2 @@
+# Data policy
+No audio in this public branch. Track source, consent/use and publication rights, speaker/group keys, elicitation, Arabic variety, exact annotation granularity and leakage before selecting a corpus. Technical synthetic and recitation results, if later assessed, cannot substantiate effectiveness in children. See the evidence matrix.
