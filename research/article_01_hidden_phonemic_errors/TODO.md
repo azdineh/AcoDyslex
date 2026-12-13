@@ -5,6 +5,7 @@
 - [x] Implement standalone CTC likelihood contrast and check against exhaustive enumeration on constructed frames.
 - [x] Test one-to-one type and position scoring on prealigned synthetic events.
 - [x] Check split provenance and paired denominators on fictional metadata.
-- [ ] Connect the gates to a synthetic end-to-end aggregation example; actual event alignment, grouped intervals, fixed-FPR comparisons, profiling and threshold locking still require authorized evidence.
+- [x] Connect the gates to a synthetic end-to-end word-level aggregation example.
+- [ ] Check speaker-clustered uncertainty on fabricated groups before any authorized audio evaluation. Actual alignment, fixed-FPR comparisons, profiling and threshold locking still require authorized evidence.
 - [ ] Add actual evidence figures: waveform, posterior, confusion, category, and ablation. Keep illustrative figures separate.
 - [ ] Verify human review/parent guidance records only if covered by authorized study; author approval before submission.
