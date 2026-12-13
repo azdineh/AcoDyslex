@@ -6,3 +6,5 @@ Drafted English LaTeX protocol, evidence audit, four editorial alternatives, sco
 [Appariement des événements phonémiques](reports/2026-12-13_TYPED_EVENT_SCORING.md) : 7 tests synthétiques réussis. Une alerte au bon mot mais au mauvais endroit ou du mauvais type ne valide pas la caractérisation. L’analyse suivante couvre la séparation des locuteurs et les dénominateurs agrégés, sans données audio.
 
 [Contrôle du partitionnement et des dénominateurs](reports/2026-12-13_SPLIT_AND_PAIRED_COVERAGE_GATE.md) : 7 tests supplémentaires sur métadonnées fictives. Aucun corpus réel qualifié. Suite possible sans audio : relier ces garde-fous à l’agrégation appariée sur données fictives avant tout essai autorisé.
+
+[Évaluation appariée de bout en bout sur cas fictifs](reports/2026-12-13_PAIRED_PIPELINE_DRY_RUN.md) : 4 tests d’intégration réussis, contrôle des partitions et de la couverture avant calcul des métriques et des transitions FP/FN. Suite indépendante : intervalles par locuteur sur groupes fictifs. Aucun corpus réel qualifié.
