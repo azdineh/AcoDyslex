@@ -1,5 +1,7 @@
 \documentclass[pdflatex,sn-apa]{sn-jnl}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \begin{document}
 \title[Reading errors hidden by Arabic ASR]{AcoDyslex: Acoustic Detection of Arabic Oral-Reading Errors Hidden by Text ASR}
 \author*[]{\fnm{Anonymous} \sur{authors}}
@@ -12,7 +14,7 @@ For conventional automatic speech recognition (ASR), matching a likely word is u
 
 AcoDyslex is a real educational prototype designed for children with reading difficulties, including children with dyslexia identified by qualified professionals. We focus on how sounds corresponding to letters or letter groups are produced within words and sentences: for example, which were omitted, substituted, inserted or reordered. Letters and phonemes are distinct units, and Arabic orthography does not encode every legitimate pronunciation distinction. A flag is intended to point an educator to a passage for review, not to label a reader or deliver an automatic diagnosis.
 
-Our contribution is a paired measurement and evaluation design, not a claim to first discover the behavior. We distinguish hidden errors from other false negatives and count recoveries together with alerts added on valid speech and coverage lost through deferral. We specify an acoustic--lexical decision and test plan. At present, only the accounting and selected integration checks are available.
+Our contribution is a paired measurement and evaluation design, not a claim to first discover the behavior. We distinguish hidden errors from other false negatives and count recoveries together with alerts added on valid speech and coverage lost through deferral. We specify an acoustic decision and paired test plan. At present, tested software covers the CTC contrast on constructed frame probabilities, decision accounting and selected prototype integration checks; there is no model inference result.
 
 \section{Related work}
 Whisper was designed for speech recognition across diverse recordings \citep{radford2023}; wav2vec~2.0 learns contextual acoustic representations but a generic checkpoint is not by itself a phone transcriber \citep{baevski2020}. Arabic phoneme-level mispronunciation detection (MDD) has previously been studied in non-native learners, including adapted Whisper and self-supervised encoders \citep{alrashoudi2025}, and in young Arabic learners \citep{fanoush2025}. These are direct antecedents, not demonstrated baselines for the present data.
