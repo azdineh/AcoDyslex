@@ -8,3 +8,5 @@ Drafted English LaTeX protocol, evidence audit, four editorial alternatives, sco
 [Contrôle du partitionnement et des dénominateurs](reports/2026-12-13_SPLIT_AND_PAIRED_COVERAGE_GATE.md) : 7 tests supplémentaires sur métadonnées fictives. Aucun corpus réel qualifié. Suite possible sans audio : relier ces garde-fous à l’agrégation appariée sur données fictives avant tout essai autorisé.
 
 [Évaluation appariée de bout en bout sur cas fictifs](reports/2026-12-13_PAIRED_PIPELINE_DRY_RUN.md) : 4 tests d’intégration réussis, contrôle des partitions et de la couverture avant calcul des métriques et des transitions FP/FN. Suite indépendante : intervalles par locuteur sur groupes fictifs. Aucun corpus réel qualifié.
+
+[Intervalles appariés par locuteur](reports/2026-12-13_SPEAKER_CLUSTER_CHECK.md) : 5 tests synthétiques réussis ; le code signale les cas où un intervalle n’est pas calculable. Les vérifications techniques de cette série sont terminées. La validation empirique et la soumission restent en attente d’un corpus indépendant autorisé et annoté.
