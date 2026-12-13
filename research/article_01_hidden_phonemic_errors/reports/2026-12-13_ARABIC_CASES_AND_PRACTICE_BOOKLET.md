@@ -1,0 +1,9 @@
+# Révision du 13 décembre 2026 — cas arabes et livret personnalisé
+
+- **Sept cas construits** (tableau 1) : substitutions, omission, insertion, transposition, perte de gémination et voyelle raccourcie. Les mots arabes portent les marques nécessaires à la distinction. Chaque cas décrit une sortie lexicale *hypothétique* et l'événement que la comparaison textuelle manquerait. Le protocole préserve le verbatim, distingue l'effet de la normalisation et compare le même signal avec et sans contexte textuel prédéfini.
+- **Livret d'entraînement** (§6 et figure 3) : confirmation humaine → choix d'un contraste → écoute, lecture d'un mot familier et transfert vers un mot inédit. Une consigne enfant en arabe et un suivi parent distinguent les essais autonomes et aidés. Les alertes incertaines, rejetées et variantes valides ne sélectionnent pas d'exercices. La personnalisation au niveau de l'item et l'effet éducatif restent à valider.
+- **Vérification** : 11 pages, 24 références citées, un tableau de sept cas et trois figures vectorielles avec arabe droite à gauche. PDF rendu, pages et figures contrôlées visuellement. Aucun modèle exécuté pour ces cas, aucun enregistrement ni participant. La décision HOLD empirique et la validation préalable à toute soumission sont inchangées.
+
+## Recompiler
+
+Installer XeLaTeX, BibTeX et Noto Naskh Arabic. Télécharger le [modèle Springer Nature officiel](https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/18782940/data/v12) et placer `sn-jnl.cls` et `bst/sn-basic.bst` (ce dernier sous le nom `sn-basic.bst`) aux côtés de `main.tex`. Depuis `manuscript/` : `xelatex main`, `bibtex main`, `xelatex main`, `xelatex main`. L'option de classe `pdflatex` désactive son ancien traitement `breakurl` ; le moteur doit rester XeLaTeX pour les caractères arabes. Vérifier les exigences du portail avant soumission.

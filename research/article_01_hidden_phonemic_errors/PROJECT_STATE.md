@@ -14,3 +14,6 @@ Drafted English LaTeX protocol, evidence audit, four editorial alternatives, sco
 [Manuscrit problème–solution, version révisée](manuscript/main.pdf) : article anglais de 7 pages au format Springer, avec exemple de faux négatif caché, analyse acoustique indépendante, validation humaine et guide parental. Sources LaTeX et PDF synchronisés. Les contrôles techniques restent synthétiques ; aucune soumission ni validation empirique.
 
 [Révision à partir du dossier ADC](manuscript/main.pdf) : objectif de détection automatique des erreurs dans la lecture arabe d’enfants déjà diagnostiqués, deux schémas redessinés, 24 références citées et revue du PDF de 10 pages. Les exemples sont illustratifs et les confirmations des adultes restent distinctes de l’évaluation indépendante. Aucun audio ni capture du dossier n’a été publié, aucun résultat pédiatrique ni soumission.
+
+
+[Sept exemples et livret personnalisé](reports/2026-12-13_ARABIC_CASES_AND_PRACTICE_BOOKLET.md) : [version de relecture](manuscript/main.pdf) de 11 pages, 24 références, trois schémas avec les mots arabes et un exemple détaillé de page du livret. Les sept sorties Whisper sont hypothétiques ; aucun audio ni nouveau résultat empirique. Le PDF est compilé avec XeLaTeX et la classe Springer officielle. La soumission et la validation empirique restent en attente.

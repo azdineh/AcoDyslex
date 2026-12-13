@@ -1,15 +1,20 @@
+% Compile with XeLaTeX and Noto Naskh Arabic. The class option pdflatex disables its legacy breakurl hook.
 \documentclass[pdflatex,sn-basic]{sn-jnl}
 \usepackage{amsmath,amssymb,booktabs,graphicx}
 \usepackage{xurl,tikz}
 \usetikzlibrary{arrows.meta,positioning}
+\usepackage{fontspec}
+\newfontfamily\arfont[Script=Arabic,Language=Arabic,Scale=1.20]{Noto Naskh Arabic}
+\TeXXeTstate=1
+\newcommand{\AR}[1]{\leavevmode\hbox{\beginR\arfont #1\endR}}
 \tikzset{stage/.style={draw=black!65,rounded corners=2pt,align=center,font=\small,inner sep=5pt,minimum height=8mm,fill=blue!4}, arrow/.style={-{Stealth[length=2mm]},semithick}}
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \title[Automatic Arabic reading-error detection]{AcoDyslex: Automatic Detection of Phonemic Errors in Arabic Oral Reading by Children with Dyslexia}
 \author*[]{\fnm{Anonymous} \sur{authors}}
-\abstract{AcoDyslex aims to detect automatically where and how children with professionally identified dyslexia deviate from an accepted pronunciation when reading Arabic words and short sentences aloud. A text recognizer may return the prompted word despite a substitution, omission, insertion or transposition; a tutor that relies on text matching then misses the error. Recognition failures can also trigger unnecessary correction of acceptable readings. We describe an educational prototype and specify an acoustic-first detector that compares alternative phone sequences with accepted readings, flags a candidate location and error type, or defers when evidence is insufficient. Whisper serves as a comparator rather than an input to the detector. An adult reviews flagged observations before they inform a personalized practice guide. The evaluation design measures automatic performance against independently annotated speech before adult review and separates recovered hidden errors, new false alerts and undecided attempts. Constructed examples verify the software's accounting; no pediatric cohort was evaluated. The study makes no claim about detector accuracy, diagnostic validity or educational effectiveness.}
+\abstract{AcoDyslex aims to detect automatically where and how children with professionally identified dyslexia deviate from an accepted pronunciation when reading Arabic words and short sentences aloud. A text recognizer may return the prompted word despite a substitution, omission, insertion or transposition; a tutor that relies on text matching then misses the error. Recognition failures can also trigger unnecessary correction of acceptable readings. We describe an educational prototype and specify an acoustic-first detector that compares alternative phone sequences with accepted readings, flags a candidate location and error type, or defers when evidence is insufficient. Whisper serves as a comparator rather than an input to the detector. An adult reviews flagged observations before they inform a personalized Arabic practice booklet for the child, with a companion guide for the parent. A worked booklet shows how a confirmed sound contrast can become a new reading exercise without making an unreviewed alert into feedback. The evaluation design measures automatic performance against independently annotated speech before adult review and separates recovered hidden errors, new false alerts and undecided attempts. Constructed examples verify the software's accounting; no pediatric cohort was evaluated. The study makes no claim about detector accuracy, diagnostic validity or educational effectiveness.}
 
-\keywords{Arabic speech recognition, oral reading, mispronunciation detection, false negatives, phonemic alignment}
+\keywords{Arabic speech recognition, oral reading, mispronunciation detection, false negatives, phonemic alignment, personalized reading practice}
 \maketitle
 
 \section{Introduction}
@@ -29,41 +34,52 @@ In French young readers, \citet{gelin2023} report a model with lower phoneme err
 Studies of Portuguese children's reading have investigated disfluencies, sentences and pseudowords \citep{proenca2015,proenca2017}. French work has explored simulated reading mistakes to train phone recognition on child speech \citep{gelin2021}. OGI Kids and MyST illustrate how child speech resources support recognizer development without necessarily providing the population, language and task-specific labels required here \citep{shobaki2000,myst2024}.
 
 \section{What a text-matching tutor misses}
-Table~\ref{tab:decisions} separates the human reference from both automatic outputs. The rows are constructed scenarios, not recordings or measurements.
+\subsection{Seven constructed examples}
+Table~\ref{tab:masking-cases} shows seven plausible failures of a tutor that sees only Whisper text. Each row specifies what the child is asked to read, a hypothetical acoustic realization heard by an independent listener, and what the tutor would miss \emph{if} Whisper returned the expected word. The cues make the target plausible in the surrounding sentence, but no audio was recorded, no Whisper inference was run for these examples, and the rows do not demonstrate that context caused any correction. Arabic forms in the reading column represent sounds schematically, not transcripts from children or an orthographic test.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
-\caption{Illustrative word opportunities and their consequences for feedback.}
-\label{tab:decisions}
-\begin{tabular}{@{}p{.28\linewidth}p{.23\linewidth}p{.39\linewidth}@{}}
+\caption{Constructed hidden-false-negative examples. In every row the hypothetical Whisper text restores the expected lexical item. The last column gives a possible context cue and the acoustic event the tutor would miss.}
+\label{tab:masking-cases}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}p{.19\linewidth}p{.19\linewidth}p{.55\linewidth}@{}}
 \toprule
-Independent reference & Text recognizer & Feedback implication \\
+Prompt & Toy reading & Context cue and missed event \\
 \midrule
-An internal consonant is omitted & Expected word & Hidden false negative; a flagged candidate still needs confirmation. \\
-Acceptable pausal variant & Different word & Text-baseline false positive; the accepted variant should not prompt correction. \\
-Acceptable reading & Expected word & An acoustic flag here adds a new false alert. \\
-Confirmed error; text alignment fails & Unavailable & No decision. Retain the attempt; do not treat it as hidden or correct. \\
+\AR{سَمَكَة} & \AR{شَمَكَة} & \textit{I saw a fish in the water}: initial /s/ heard as /sh/. \\
+\AR{مَكْتَب} & \AR{مَتَب} & \textit{The book is on the desk}: medial /k/ omitted. \\
+\AR{بَحْر} & \AR{بَحَر} & \textit{The boat is in the sea}: short /a/ inserted after the middle consonant. \\
+\AR{كَتَبَ} & \AR{تَكَبَ} & \textit{The pupil wrote his name}: first two consonants /k/ and /t/ exchanged. \\
+\AR{سَيَّارَة} & \AR{سَيَارَة} & \textit{Dad drove the car}: the /y/ sound is shortened (gemination lost). \\
+\AR{كِتَاب} & \AR{كِتَب} & \textit{I opened the book}: long /aa/ read as short /a/. \\
+\AR{بَاب} & \AR{تَاب} & \textit{She opened the door}: initial /b/ heard as /t/, forming another lexical item. \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+For the insertion and gemination cases, ordinary undiacritized text also drops the distinguishing marks. A text match in these rows is compatible with faithful lexical transcription and cannot by itself show that the decoder normalized away a sound. Score preservation of the target lexical item separately from loss introduced by text normalization. Confirm whether the spoken form is acceptable for the task register before calling any of these examples an error. The context comparison holds the recorded waveform constant, freezes decoding settings and contrasts a neutral condition with prespecified contextual guidance that does not contain the target answer. Retain original transcripts and score against the same human reference. Treat natural sentence context present in the audio separately from added textual context. This comparison estimates sensitivity to the decoding setup, not the recognizer's internal cause.
+
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[node distance=6mm and 6mm]
-\node[stage,text width=26mm] (case) {Prompt: \emph{samaka}\\Toy reading: \emph{shamaka}};
-\node[stage,text width=25mm,right=of case,yshift=8mm] (lex) {Text ASR\\(Whisper comparator)};
-\node[stage,text width=25mm,right=of case,yshift=-8mm] (ac) {Phone evidence\\(AcoDyslex method)};
-\node[stage,text width=33mm,right=of lex] (fn) {If output is \emph{samaka}:\\text match misses the error};
-\node[stage,text width=33mm,right=of ac] (flag) {Candidate: initial\\\texttt{/s/} $\rightarrow$ \texttt{/sh/}};
+\node[stage,text width=28mm] (case) {Prompt: \AR{سَمَكَة}\\Toy reading: \AR{شَمَكَة}};
+\node[stage,text width=24mm,right=of case,yshift=8mm] (lex) {Text ASR\\(Whisper comparator)};
+\node[stage,text width=24mm,right=of case,yshift=-8mm] (ac) {Phone evidence\\(AcoDyslex method)};
+\node[stage,text width=32mm,right=of lex] (fn) {If output is \AR{سَمَكَة}:\\text match misses the error};
+\node[stage,text width=32mm,right=of ac] (flag) {Candidate: initial\\ \AR{سَ} $\rightarrow$ \AR{شَ}};
 \draw[arrow] (case.east) -- (lex.west);
 \draw[arrow] (case.east) -- (ac.west);
 \draw[arrow] (lex) -- (fn);
 \draw[arrow] (ac) -- (flag);
 \end{tikzpicture}
-\caption{Illustration adapted from the AcoDyslex design dossier, p.~4. Neither output was measured on a recording. Transliterations are simplified. The acoustic branch can flag a substitution only if the evidence supports it.}
+\caption{Constructed example adapted from the AcoDyslex design dossier, p.~4. The text branch can return the expected word while the acoustic branch asks whether the initial consonant was substituted. Neither branch was run on a recording for this illustration.}
 \label{fig:hidden}
 \end{figure}
-Figure~\ref{fig:hidden} uses the dossier's example of the Arabic word for fish. A flagged word counts as a correctly typed and localized event only when it matches the independent reference.
+
+\subsection{When a tutor should not correct}
+An acceptable pausal form or another permitted variant is a reference negative. If the text recognizer returns a different word, the text tutor produces a false positive; if the acoustic branch flags an acceptable reading with a correct text match, it adds a new false alert. A reference-positive attempt with no usable text alignment is undecided by the text tutor rather than a hidden lexical match. A flagged word counts as a correctly typed and localized event only when that event matches the independent reference.
 
 The primary unit is an aligned prompted-word opportunity. A reference-positive opportunity contains at least one adjudicated, task-relevant phonemic deviation; a negative opportunity is read acceptably. Unresolved references are tracked independently. A missing alignment is a coverage failure, not a correct response. For the lexical baseline on an alignable word, flag exactly when normalized ASR text differs from the expected token. Preserve raw output and register normalization rules before test access. Let $\mathcal{E}$ be adjudicated error opportunities, $\mathcal{C}$ acceptable opportunities, and $M$ the subset with a lexical match. Then
 \begin{align}
@@ -89,19 +105,19 @@ The score ranks hypotheses rather than assigning a calibrated probability. In th
 \begin{figure}[htbp]
 \centering
 \begin{tikzpicture}[node distance=6mm and 7mm]
-\node[stage,text width=26mm] (prompt) {Vowelized prompt\\and accepted variants};
+\node[stage,text width=26mm] (prompt) {Vowelized prompt\\\AR{سَمَكَة}};
 \node[stage,text width=25mm,right=of prompt] (audio) {Capture and\\quality checks};
 \node[stage,text width=28mm,right=of audio] (phones) {Phone hypotheses\\and alignment};
 \node[stage,text width=28mm,below=of phones] (auto) {Automatic result\\flag / clear / defer};
 \node[stage,text width=25mm,left=of auto] (adult) {Adult review\\confirm / reject};
-\node[stage,text width=26mm,left=of adult] (guide) {Confirmed patterns\\into practice guide};
+\node[stage,text width=26mm,left=of adult] (guide) {Practice booklet\\\AR{سَ} or \AR{شَ}?};
 \draw[arrow] (prompt) -- (audio);
 \draw[arrow] (audio) -- (phones);
 \draw[arrow] (phones) -- (auto);
 \draw[arrow] (auto) -- (adult);
 \draw[arrow] (adult) -- (guide);
 \end{tikzpicture}
-\caption{AcoDyslex workflow adapted from the design dossier, pp.~8--13. Automatic flags are evaluated before adult review. Only confirmed observations feed targeted practice. The independent blinded reference and the text comparator belong to separate evaluation streams.}
+\caption{AcoDyslex workflow adapted from the design dossier, pp.~8--13. Automatic flags are evaluated before adult review. Only confirmed observations feed the personalized practice booklet. The independent blinded reference and the text comparator belong to separate evaluation streams.}
 \label{fig:workflow}
 \end{figure}
 
@@ -112,15 +128,35 @@ The dossier documents vowelized prompts, per-item recording and retry, waveform 
 
 For each future model run record revision, device, dtype, duration distribution, batch size, peak memory, timing methodology, and model versus upload/service latency. Report real-time factor (wall time/audio duration), median and 95th percentile latency, warm versus cold inference, and failure rates. Timing of frontend components and unit tests is not a measure of acoustic inference speed.
 
-\section{From a confirmed error to a parent practice guide}
-The intended dyslexia pathway starts after diagnosis by a qualified professional. AcoDyslex does not infer that diagnosis from audio. In the proposed workflow, a candidate is attached to its word or passage for adult review before it can inform a practice activity. The inspected guide generator already separates candidate counts from confirmed observations and bases recommendations on verified entries. The inspected report does not retain a per-item link from a confirmed observation to its original example; retaining that link within an authorized deployment remains a design requirement. A guide should name the confirmed pattern in plain language, give a short activity and examples, suggest a way to observe progress without assigning a diagnostic label, and explain when to ask the child's teacher or specialist. For instance, after repeated and confirmed omission of a medial consonant, the adult may model a short word, ask the child to point to each written unit while saying it, then practise it in a short phrase. This is an example of the workflow, not a treatment recommendation or a proven benefit. Uncertain or rejected detections produce no targeted exercise. No age-specific effect, improvement in reading, or appropriateness of the guide has been measured here. Article 01 tests the reliability of the input to this workflow; evaluation of the parent-facing material is a separate study.
+\section{Personalized practice booklet for the child}
+The booklet is the educational output of AcoDyslex. The detector is meant to identify what a child might need to practise; the booklet turns a confirmed observation into something the child can read and do. The intended pathway starts after a professional diagnosis. The booklet does not assign a diagnosis, an ability level or a clinical score. The existing prototype generates a printable Arabic/English A4 guide for the parent from verified observations. The proposed extension adds distinct child-facing practice pages and a traceable mapping from each confirmed pattern to a specific exercise. That item-level mapping and the example below are design specifications, not claims about the deployed app.
 
-For the substitution in Fig.~\ref{fig:hidden}, an illustrative guide entry would contrast the two initial sounds in an adult-led listening exercise and then revisit the original word in a sentence. A single unconfirmed flag yields no targeted exercise.
+For each reviewed session, group confirmed occurrences by the target sound, observed contrast, position in the word and type of event. Keep counts together with opportunities, so that one occurrence is not described as a recurring pattern. When several patterns qualify, let the adult select one or two to work on and verify that the prompts fit the child's reading level and the intended Arabic register. A booklet page pairs a fully vowelized example the child recognizes with a new word or sentence that was not in the triggering activity. Use an educator-reviewed exercise bank with reviewed pronunciations; do not generate practice content directly from an uncertain model transcript. Rejected or unresolved candidates and permitted variants never select exercises. If nothing is confirmed, offer no targeted correction.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm]
+\node[stage,text width=25mm] (confirmed) {Confirmed pattern\\\AR{سَ} heard as \AR{شَ}};
+\node[stage,text width=25mm,right=of confirmed] (listen) {Listen and point\\\AR{سَ}\quad \AR{شَ}};
+\node[stage,text width=25mm,right=of listen] (read) {Read familiar examples\\\AR{سَمَكَة}\quad \AR{شَمْس}};
+\node[stage,text width=25mm,right=of read] (transfer) {Try a new word\\\AR{سَمَاء}};
+\draw[arrow] (confirmed) -- (listen);
+\draw[arrow] (listen) -- (read);
+\draw[arrow] (read) -- (transfer);
+\end{tikzpicture}
+\caption{Illustrative child-facing booklet page. After the adult confirms an initial /s/--/sh/ substitution, the child hears and distinguishes the sounds, revisits the original word, then tries a new word. This exercise was not tested with children.}
+\label{fig:booklet}
+\end{figure}
+
+\medskip\noindent\textbf{Example page: listening, reading and trying a new word.}\par
+The page addresses the child directly: \AR{اِسْتَمِعْ، ثُمَّ أَشِرْ إِلَى الصَّوْتِ الَّذِي سَمِعْتَهُ} (\textit{Listen, then point to the sound you heard}). The parent models the two sounds with the same short vowel, \AR{سَ} and \AR{شَ}, while the child points to the one they hear. The child reads \AR{سَمَكَة} and \AR{شَمْس} and then reads the original word in a short sentence, \AR{رَأَيْتُ سَمَكَةً}. For a fresh example, the child tries \AR{سَمَاء}; the parent marks whether it was read independently, with a prompt, or not attempted. In another example, a confirmed medial omission in \AR{مَكْتَب} would select practice with the missing consonant in position, rather than the initial-sound contrast. These examples illustrate selection and sequencing, not validated practice schedules.
+
+The parent page explains in plain language why the activity was included, how to model the task and when to stop or seek guidance from the child's teacher or specialist. It can record assisted versus independent attempts without converting a home score into a diagnosis. The technical review records why an exercise was selected and checks that no rejected event can enter the booklet. A separate study would test whether the content faithfully reflects confirmed events, whether families find it usable, and whether practice transfers to independently assessed novel words. Improvements on repeated home prompts alone would not establish reading gains.
 
 \section{Data and matched comparisons}
 No Arabic children's prompted-reading corpus with adequate access, reference detail and separable speakers was qualified. The public demo documents the educational workflow, not evidence of learning gains or clinical validity. Arabic recitation and deliberately elicited errors may support separate technical checks after permission and lineage review, not a pediatric conclusion. For the target cohort, obtain institution approvals, parental consent and appropriate assent; no web demo or unreviewed cloud services are used to collect identifiable child audio. Independent annotators mark prompt, verbatim phones, accepted dialectal/pausal variants and time or index anchors. Use a third adjudicator for disagreements and retain initial annotations. Treat self-corrections according to a prespecified first-pass versus final-reading rule; do not classify predictable pronunciation variation as a disorder.
 
-Use disjoint speakers between fit, validation and test, and where feasible disjoint prompts or a separately reported novel-prompt test. Freeze revisions, prompt/context, quality filters, scores and operating thresholds before test. Compare on identical items and acoustic references: (i) Whisper, (ii) a second Arabic text ASR, (iii) greedy CTC phones, (iv) aligned phone decoder, (v) posterior/GOP-style acoustic evidence, (vi) fusion, (vii) fusion with deferral. Audits remove lexical context, remove the acoustic branch, and compare free versus constrained decoding; add robustness checks for quality and error categories without altering labels. Report WER/CER against verbatim and separately against prompts, PER against verbatim phones, and detection/diagnosis at locked thresholds. Compare differences in paired error rates with speaker-cluster bootstrap intervals, and report subgroup counts and duration. Fix tolerable excess false alerts and lowest useful coverage before independent testing. Do not select thresholds on the final cases.
+Use disjoint speakers between fit, validation and test, and where feasible disjoint prompts or a separately reported novel-prompt test. Freeze revisions, prompt/context, quality filters, scores and operating thresholds before test. Compare on identical items and acoustic references: (i) Whisper, (ii) a second Arabic text ASR, (iii) greedy CTC phones, (iv) aligned phone decoder, (v) posterior/GOP-style acoustic evidence, (vi) fusion, (vii) fusion with deferral. Audits remove lexical context, remove the acoustic branch, and compare free versus constrained decoding; add robustness checks for quality and error categories without altering labels. Report WER/CER against verbatim and separately against prompts, PER against verbatim phones, and detection and event typing at locked thresholds. Compare differences in paired error rates with speaker-cluster bootstrap intervals, and report subgroup counts and duration. Fix tolerable excess false alerts and lowest useful coverage before independent testing. Do not select thresholds on the final cases.
 
 Include phone-level pronunciation scoring as a baseline \citep{witt2000}. Audit localization against an explicit alignment protocol; tools such as the Montreal Forced Aligner \citep{mcauliffe2017} illustrate the difference between assigning times to a target sequence and testing whether that target was actually read. A deferral threshold changes the set of automatically decided cases \citep{geifman2017}; calibration must be checked on development data \citep{guo2017}. Bootstrap resampling \citep{efron1979} is applied at the speaker level with paired model outputs, not independently per word.
 
@@ -132,10 +168,11 @@ The deterministic fixture contains 12 constructed opportunities, of which six ar
 Primary threats include unreliable phone alignment, dialect and register confounding, ASR pretraining overlap, newly induced false feedback, verification bias from exclusions, weak denominators for rare categories, and lack of external reading data. The exact event-label protocol and baseline implementations still require validation. This system is for educator-guided reading support research; it is neither diagnostic nor a substitute for a specialist. No recommendation to a child should be justified by an unverified automatic flag alone.
 
 \section{Conclusion}
-The proposed design makes lexical agreement, true acoustic deviations, and feedback decisions separately auditable. It defines how to measure recovery without hiding the cost of false alerts or deferral. Claims about children, model effectiveness and educational utility remain contingent on an authorized and independently annotated evaluation.
+The proposed design makes lexical agreement, true acoustic deviations, and feedback decisions separately auditable. Its child-facing booklet uses confirmed patterns to select practice rather than treating a transcript as evidence of what the child said. It defines how to measure recovery without hiding the cost of false alerts or deferral. Claims about children, model effectiveness and educational utility remain contingent on an authorized and independently annotated evaluation.
 
 \section*{Declarations}
-The design description draws on the author-supplied AcoDyslex innovation dossier (ADC 2026, pp.~3--14) and a public-source inspection. This draft uses no recordings or participant data. Only a constructed fixture and evaluation code are included. Approval, consent, data access, funding, conflicts and author contributions must be updated and verified for the final study. Generative AI assisted the drafting and its role must be disclosed in accordance with the journal policy; authors must verify the final text and evidence. This draft is not for submission.
+The design description draws on the author-supplied AcoDyslex innovation dossier (ADC 2026, pp.~3--14) and a public-source inspection. This draft uses no recordings or participant data. The examples and booklet are constructed; the technical fixture and evaluation code do not contain pediatric data. Approval, consent, data access, funding, conflicts and author contributions must be updated and verified for the final study. Generative AI assisted the drafting and its role must be disclosed in accordance with the journal policy; authors must verify the final text and evidence. This draft is not for submission.
 
 \bibliography{references}
 \end{document}
+
