@@ -1,0 +1,174 @@
+{
+  "manifest": [
+    {
+      "unit_id": "fictional_0",
+      "role": "train",
+      "speaker": "s0",
+      "recording": "r0",
+      "content": "c0",
+      "prompt": "p0"
+    },
+    {
+      "unit_id": "fictional_1",
+      "role": "validation",
+      "speaker": "s1",
+      "recording": "r1",
+      "content": "c1",
+      "prompt": "p1"
+    },
+    {
+      "unit_id": "fictional_2",
+      "role": "test",
+      "speaker": "s2",
+      "recording": "r2",
+      "content": "c2",
+      "prompt": "p2"
+    },
+    {
+      "unit_id": "fictional_3",
+      "role": "test",
+      "speaker": "s3",
+      "recording": "r3",
+      "content": "c3",
+      "prompt": "p3"
+    },
+    {
+      "unit_id": "fictional_4",
+      "role": "test",
+      "speaker": "s4",
+      "recording": "r4",
+      "content": "c4",
+      "prompt": "p4"
+    },
+    {
+      "unit_id": "fictional_5",
+      "role": "test",
+      "speaker": "s5",
+      "recording": "r5",
+      "content": "c5",
+      "prompt": "p5"
+    },
+    {
+      "unit_id": "fictional_6",
+      "role": "test",
+      "speaker": "s6",
+      "recording": "r6",
+      "content": "c6",
+      "prompt": "p6"
+    },
+    {
+      "unit_id": "fictional_7",
+      "role": "test",
+      "speaker": "s7",
+      "recording": "r7",
+      "content": "c7",
+      "prompt": "p7"
+    },
+    {
+      "unit_id": "fictional_8",
+      "role": "test",
+      "speaker": "s8",
+      "recording": "r8",
+      "content": "c8",
+      "prompt": "p8"
+    }
+  ],
+  "reference": [
+    {
+      "unit_id": "fictional_2",
+      "label": "error"
+    },
+    {
+      "unit_id": "fictional_3",
+      "label": "error"
+    },
+    {
+      "unit_id": "fictional_4",
+      "label": "correct"
+    },
+    {
+      "unit_id": "fictional_5",
+      "label": "correct"
+    },
+    {
+      "unit_id": "fictional_6",
+      "label": "correct"
+    },
+    {
+      "unit_id": "fictional_7",
+      "label": "correct"
+    },
+    {
+      "unit_id": "fictional_8",
+      "label": "unresolved"
+    }
+  ],
+  "lexical": [
+    {
+      "unit_id": "fictional_2",
+      "decision": "clear",
+      "match": true
+    },
+    {
+      "unit_id": "fictional_3",
+      "decision": "clear",
+      "match": true
+    },
+    {
+      "unit_id": "fictional_4",
+      "decision": "clear",
+      "match": true
+    },
+    {
+      "unit_id": "fictional_5",
+      "decision": "flag",
+      "match": false
+    },
+    {
+      "unit_id": "fictional_6",
+      "decision": "clear",
+      "match": true
+    },
+    {
+      "unit_id": "fictional_7",
+      "decision": "clear",
+      "match": true
+    },
+    {
+      "unit_id": "fictional_8",
+      "decision": "clear",
+      "match": true
+    }
+  ],
+  "acoustic": [
+    {
+      "unit_id": "fictional_8",
+      "decision": "clear"
+    },
+    {
+      "unit_id": "fictional_7",
+      "decision": "clear"
+    },
+    {
+      "unit_id": "fictional_6",
+      "decision": "defer"
+    },
+    {
+      "unit_id": "fictional_5",
+      "decision": "clear"
+    },
+    {
+      "unit_id": "fictional_4",
+      "decision": "flag"
+    },
+    {
+      "unit_id": "fictional_3",
+      "decision": "defer"
+    },
+    {
+      "unit_id": "fictional_2",
+      "decision": "flag"
+    }
+  ],
+  "disjoint_prompts": true
+}
