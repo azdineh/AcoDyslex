@@ -1,0 +1,7 @@
+# Split provenance and paired coverage — 13 December 2026
+
+The metadata-only gate rejects cross-split speakers, recordings and exact-content equality groups, missing roles, duplicate word opportunities, and inconsistent recording ownership. The prompt crossover count is reported in both designs. Shared prompts may be expected in speaker-only evaluation; a separate unseen-prompt claim requires the strict option and canonical prompt keys. No independence claim is made until the actual manifest, source lineage, and checkpoint exposure are separately verified.
+
+Before word-level metrics, require both model outputs to enumerate exactly the locked opportunity set once. A genuine abstention is emitted as a defer row; a missing row, duplicate, or unknown case fails the gate. Thus a method cannot appear to improve by silently dropping a hard case. The existing evaluator still treats unresolved *references* separately from deferrals and does not assign either to correct readings.
+
+Seven Python tests passed (`python -m unittest discover -s tests -p test_split_audit.py -v`) on fictional metadata. The gate only exports structural summary counts; real keys and fingerprints must remain in the approved environment, never in the public repo. This is code verification, not evidence of actual speaker separation, effect on false alerts, error recovery, or educational benefit. No recordings, model or deployment accessed. Empirical status: HOLD.
